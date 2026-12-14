@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutri Work Club | Conexão Real, Ciência, Prática & Lifestyle</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        /* Cor do ano 2027: Aqua Splash + Preto & Branco */
+                        aqua: {
+                            50: '#ecfeff',
+                            100: '#cffafe',
+                            200: '#a5f3fc',
+                            300: '#67e8f9',
+                            400: '#22d3ee',
+                            500: '#06b6d4', /* Aqua Splash Principal */
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            900: '#164e63',
+                        },
+                        terra: {
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos customizados para avatares e micro-interações */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .dark-glass {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        /* Ocultar barra de rolagem em carrosséis horizontais */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-black antialiased selection:bg-aqua-400 selection:text-black overflow-x-hidden">
+
+    <!-- ==================== NAVEGAÇÃO PRINCIPAL ==================== -->
+    <nav class="sticky top-0 z-50 glass-card border-b border-black/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 gap-2">
+                <!-- Logo Tipográfico Limpo -->
+                <a href="#" class="flex items-center shrink-0">
+                    <div>
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-black">Nutri <span class="text-aqua-500">Work</span></span>
+                        <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500 -mt-1">Conexão Real</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-neutral-600">
+                    <a href="#manifesto" class="hover:text-aqua-600 transition">Por que somos diferentes</a>
+                    <a href="#pilares" class="hover:text-aqua-600 transition">Os 3 Pilares</a>
+                    <a href="#experiencia-dia" class="hover:text-aqua-600 transition">Crachá & App no Dia</a>
+                    <a href="#agenda" class="hover:text-aqua-600 transition">Cronograma</a>
+                    <a href="#local-inscricao" class="hover:text-aqua-600 transition">Local & Inscrição</a>
+                </div>
+
+                <!-- Ações Topo + Menu Hambúrguer Mobile -->
+                <div class="flex items-center gap-2">
+                    <a href="#local-inscricao" class="inline-flex items-center gap-1.5 bg-aqua-500 hover:bg-aqua-400 text-black px-3.5 py-2 rounded-xl text-xs font-extrabold transition shadow-sm">
+                        <span>Fazer parte do Club</span>
+                    </a>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menu" class="lg:hidden p-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-black transition">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Minimizado (Dropdown) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-black/10 px-4 py-4 space-y-2 shadow-xl">
+            <a href="#manifesto" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-neutral-700 hover:bg-aqua-50 hover:text-black">Por que somos diferentes</a>
+            <a href="#pilares" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-neutral-700 hover:bg-aqua-50 hover:text-black">Os 3 Pilares</a>
+            <a href="#experiencia-dia" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-neutral-700 hover:bg-aqua-50 hover:text-black">Crachá & App no Dia</a>
+            <a href="#agenda" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-neutral-700 hover:bg-aqua-50 hover:text-black">Cronograma</a>
+            <a href="#local-inscricao" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-bold text-aqua-700 bg-aqua-50/60">Local & Inscrição</a>
+        </div>
+    </nav>
+
+    <!-- ========================================================================= -->
+    <!-- LANDING PAGE DO NUTRI WORK CLUB                                           -->
+    <!-- ========================================================================= -->
+    <main id="view-landing" class="block">
+        
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-24 bg-gradient-to-b from-aqua-50/80 via-white to-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black text-aqua-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>03 de Janeiro de 2027 • Casa Múltiplas (Centro de Florianópolis)</span>
+                </div>
+                
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-black tracking-tight leading-[1.1] mb-5">
+                    O primeiro club de <span class="text-aqua-500">networking real</span> feito para nutricionistas.
+                </h1>
+                
+                <p class="text-base sm:text-xl text-neutral-600 leading-relaxed mb-8 max-w-2xl mx-auto">
+                    4 horas num domingo para quebrar o formato engessado dos congressos. Aqui a prioridade é <strong class="text-black">conversa olho no olho</strong>, troca clínica de verdade, ciência aplicável, Inteligência Artificial, <strong class="text-black">saiba se posicionar no Instagram</strong> e conexão fora do consultório.
+                </p>
+
+                <!-- Botões Principais -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+                    <a href="#local-inscricao" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-aqua-500 hover:bg-aqua-400 text-black font-display font-extrabold text-sm sm:text-base shadow-xl shadow-aqua-500/25 flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5">
+                        <span>Fazer parte do Club • Vagas Limitadas</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#agenda" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-black hover:bg-neutral-800 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition">
+                        <span>Ver como funciona no dia</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4 text-aqua-400"></i>
+                    </a>
+                </div>
+
+                <!-- Badges rápidos -->
+                <div class="mt-10 pt-8 border-t border-black/10 grid grid-cols-3 gap-2 sm:gap-6 text-center max-w-2xl mx-auto">
+                    <div>
+                        <p class="font-display font-extrabold text-base sm:text-2xl text-black">03 Jan 2027</p>
+                        <p class="text-[11px] sm:text-xs text-neutral-500">Domingo • 16h às 20h</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-base sm:text-2xl text-black">Vagas Limitadas</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-base sm:text-2xl text-aqua-600">Brinde: Sistema de Nutrição</p>
+                        <p class="text-[11px] sm:text-xs font-bold text-neutral-600">Sem mensalidades!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MANIFESTO: QUEBRANDO O TRADICIONAL -->
+        <section id="manifesto" class="py-16 bg-black text-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+                <span class="text-aqua-400 font-bold text-xs uppercase tracking-widest">Conexão Real</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2 mb-6">
+                    Você já foi a eventos onde passou 8 horas sentado e saiu sem conhecer ninguém?
+                </h2>
+                <p class="text-base sm:text-lg text-neutral-300 leading-relaxed mb-10">
+                    No <strong class="text-aqua-400">Nutri Work Club</strong>, nós invertemos a lógica. Não queremos uma plateia passiva olhando slides intermináveis. Queremos uma mesa redonda viva, <strong class="text-white">onde você sabe exatamente quem está ao seu lado</strong>, gera parcerias, troca protocolos reais e constrói amizades.
+                </p>
+                
+                <div class="grid sm:grid-cols-3 gap-5 text-left">
+                    <div class="p-6 rounded-2xl bg-neutral-900 border border-white/10">
+                        <div class="w-10 h-10 rounded-xl bg-aqua-500/20 text-aqua-400 flex items-center justify-center mb-4">
+                            <i data-lucide="x-circle" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-white mb-1">Sem Monólogos</h3>
+                        <p class="text-sm text-neutral-400">Blocos dinâmicos de 30 minutos com abertura imediata para debate entre os profissionais.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-neutral-900 border border-white/10">
+                        <div class="w-10 h-10 rounded-xl bg-aqua-500/20 text-aqua-400 flex items-center justify-center mb-4">
+                            <i data-lucide="radar" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-white mb-1">Radar de Conexão</h3>
+                        <p class="text-sm text-neutral-400">No dia do evento você recebe seu crachá numérico e acessa o app da sala em tempo real para se conectar com colegas.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-neutral-900 border border-white/10">
+                        <div class="w-10 h-10 rounded-xl bg-aqua-500/20 text-aqua-400 flex items-center justify-center mb-4">
+                            <i data-lucide="sun" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-white mb-1">Comunidade Viva</h3>
+                        <p class="text-sm text-neutral-400">O encontro de domingo é só o começo: continuamos na praia, na corrida, no pedal e no churrasco.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OS 3 PILARES DO ENCONTRO -->
+        <section id="pilares" class="py-16 sm:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+                    <span class="text-aqua-600 font-bold text-xs uppercase tracking-widest">Pauta Oficial do Encontro</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-black mt-2 mb-4">
+                        Os 3 Pilares do Nutricionista Completo
+                    </h2>
+                    <p class="text-sm sm:text-base text-neutral-600">
+                        Cada encontro une três eixos fundamentais para elevar seu nível técnico, científico e digital — além de aprender a <strong class="text-black">se posicionar no Instagram</strong> sem perder a leveza da troca entre colegas.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Pilar 1: Prática Clínica -->
+                    <div class="bg-neutral-50 rounded-3xl p-6 sm:p-8 border border-black/10 hover:border-aqua-500 transition group">
+                        <div class="w-14 h-14 rounded-2xl bg-black text-aqua-400 flex items-center justify-center mb-6 group-hover:scale-105 transition">
+                            <i data-lucide="stethoscope" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-aqua-600">Pilar 01</span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-black mt-1 mb-3">Prática Clínica Real</h3>
+                        <p class="text-neutral-600 text-sm leading-relaxed mb-5">
+                            Mão na massa e discussão de casos reais de consultório. Como adaptar condutas e avaliações para diferentes ciclos da vida:
+                        </p>
+                        <ul class="space-y-2.5 text-sm font-medium text-neutral-800">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 shrink-0"></i>
+                                Avaliação corporal na Infância & Adolescência
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 shrink-0"></i>
+                                Protocolos para Adultos & Esportistas
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 shrink-0"></i>
+                                Sarcopenia, funcionalidade e avaliação no Idoso
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Pilar 2: Ciência -->
+                    <div class="bg-neutral-50 rounded-3xl p-6 sm:p-8 border border-black/10 hover:border-aqua-500 transition group">
+                        <div class="w-14 h-14 rounded-2xl bg-black text-aqua-400 flex items-center justify-center mb-6 group-hover:scale-105 transition">
+                            <i data-lucide="microscope" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-aqua-600">Pilar 02</span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-black mt-1 mb-3">Ciência Descomplicada</h3>
+                        <p class="text-neutral-600 text-sm leading-relaxed mb-5">
+                            Como filtrar o ruído das redes sociais e tomar decisões baseadas em evidências sólidas sem precisar ser um acadêmico:
+                        </p>
+                        <ul class="space-y-2.5 text-sm font-medium text-neutral-800">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 shrink-0"></i>
+                                Últimas atualizações científicas da nutrição
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 shrink-0"></i>
+                                Como ler uma Revisão Sistemática e Metanálise
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 shrink-0"></i>
+                                Interpretação crítica de Guidelines internacionais
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Pilar 3: Contemporaneidade & IA -->
+                    <div class="bg-neutral-50 rounded-3xl p-6 sm:p-8 border border-black/10 hover:border-aqua-500 transition group">
+                        <div class="w-14 h-14 rounded-2xl bg-black text-aqua-400 flex items-center justify-center mb-6 group-hover:scale-105 transition">
+                            <i data-lucide="cpu" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-aqua-600">Pilar 03</span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-black mt-1 mb-3">Contemporaneidade & IA</h3>
+                        <p class="text-neutral-600 text-sm leading-relaxed mb-5">
+                            Saiba se posicionar no Instagram, domine tecnologia e escale seu atendimento com ética e autoridade:
+                        </p>
+                        <ul class="space-y-2.5 text-sm font-medium text-neutral-800">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 shrink-0"></i>
+                                Quais Inteligências Artificiais usar no dia a dia
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 shrink-0"></i>
+                                Criando Landing Pages e materiais com IA
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 shrink-0"></i>
+                                Estratégias autênticas para Redes Sociais como Instagram
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Destaque Apresentação do Sistema Vitalício -->
+                <div class="mt-10 p-6 sm:p-8 rounded-3xl bg-aqua-50 border border-aqua-300 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-black text-aqua-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="laptop" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-aqua-700">Benefício Garantido para Todos os Inscritos</span>
+                            <h3 class="font-display font-extrabold text-lg sm:text-xl text-black mt-0.5">
+                                Todos os Nutris Ganham um Sistema Completo Vitalício (Sem Mensalidades) + Treinamento Rápido no Dia!
+                            </h3>
+                            <p class="text-sm text-neutral-700 mt-1">
+                                Ao se inscrever no Club, você já garante sua licença vitalícia de um software completo de atendimento nutricional, livre de mensalidades, e participa de um treinamento prático rápido durante o encontro para sair usando.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIÊNCIA NO DIA: CRACHÁ OFICIAL + APP EM TEMPO REAL (ANTES DO CRONOGRAMA) -->
+        <section id="experiencia-dia" class="py-16 sm:py-20 bg-neutral-50 border-t border-black/5">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- Coluna Explicativa -->
+                    <div class="lg:col-span-7">
+                        <span class="text-aqua-600 font-bold text-xs uppercase tracking-widest">Tecnologia & Conexão no Evento</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-black mt-2 mb-4">
+                            No dia do encontro você recebe seu Crachá Oficial e acesso ao App da Sala em Tempo Real
+                        </h2>
+                        <p class="text-sm sm:text-base text-neutral-600 leading-relaxed mb-6">
+                            Você não precisa configurar nada agora. Assim que chegar na <strong class="text-black">Casa Múltiplas</strong> no dia do evento, nossa equipe entrega seu crachá numerado e libera seu acesso exclusivo ao aplicativo da sala:
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-black/10">
+                                <div class="w-10 h-10 rounded-xl bg-black text-aqua-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="id-card" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-black text-sm sm:text-base">Crachá Oficial + Identificação Numérica</h4>
+                                    <p class="text-xs sm:text-sm text-neutral-600 mt-0.5">Você recebe seu crachá com nome, @instagram, área de atuação e seu número único na sala.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-black/10">
+                                <div class="w-10 h-10 rounded-xl bg-black text-aqua-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="smartphone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-black text-sm sm:text-base">App da Sala em Tempo Real (Avatar, Radar & Votação)</h4>
+                                    <p class="text-xs sm:text-sm text-neutral-600 mt-0.5">Na hora do evento você escolhe seu avatar, registra sua fruta e o mito da sua área, visualiza quem está na sala pelo número do crachá e participa da votação anônima ao vivo.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Visual: Exemplo Ilustrativo do Crachá Oficial -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md">
+                            <div class="absolute -inset-2 bg-aqua-400 rounded-3xl blur-2xl opacity-20"></div>
+                            
+                            <div class="relative bg-white rounded-3xl shadow-xl border border-black/10 p-5 sm:p-8">
+                                <div class="flex justify-between items-center mb-6">
+                                    <span class="px-3 py-1 rounded-full bg-black text-aqua-400 text-[11px] font-bold tracking-wider">EXEMPLO DE CRACHÁ OFICIAL</span>
+                                    <span class="font-display font-extrabold text-2xl text-aqua-600">#01</span>
+                                </div>
+
+                                <div class="flex items-center gap-4 mb-6">
+                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-aqua-100 flex items-center justify-center text-3xl sm:text-4xl shadow-inner border-2 border-aqua-500 animate-float shrink-0">
+                                        🥑
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h3 class="font-display font-extrabold text-lg sm:text-xl text-black truncate">Dra. Camila Torres</h3>
+                                        <p class="text-xs sm:text-sm font-semibold text-aqua-600 truncate">@camilatorres.nutri</p>
+                                        <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-md bg-neutral-100 text-black text-xs font-semibold">
+                                            Nutrição Esportiva & Clínica
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-neutral-50 rounded-2xl p-4 space-y-3 border border-black/5 text-sm">
+                                    <div class="flex items-start gap-2.5">
+                                        <span class="text-lg">🥑</span>
+                                        <div>
+                                            <p class="text-[11px] font-bold uppercase text-neutral-400">Se eu fosse uma fruta:</p>
+                                            <p class="font-semibold text-black text-xs sm:text-sm">"Abacate — versátil, entrega energia limpa e combina com tudo!"</p>
+                                        </div>
+                                    </div>
+                                    <div class="border-t border-black/10 pt-2.5 flex items-start gap-2.5">
+                                        <span class="text-lg">💣</span>
+                                        <div>
+                                            <p class="text-[11px] font-bold uppercase text-aqua-700">Mito da área que vou derrubar:</p>
+                                            <p class="font-medium text-neutral-700 text-xs sm:text-sm">"Carboidrato à noite engorda e bloqueia hipertrofia."</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="mt-4 text-center text-[11px] text-neutral-500 font-medium">
+                                    * Seu crachá e avatar são ativados presencialmente no dia do evento.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TRILHA AO VIVO (4 HORAS DE DOMINGO) - ORDEM CRONOLÓGICA -->
+        <section id="agenda" class="py-16 sm:py-20 bg-white border-y border-black/5">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="mb-10 sm:mb-12">
+                    <span class="text-aqua-600 font-bold text-xs uppercase tracking-widest">Passo a Passo Cronológico do Evento</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-black mt-1">
+                        O que vai acontecer no dia (Domingo • 16h às 20h)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-neutral-600 mt-1">
+                        Veja a ordem exata de tudo o que faremos durante as 4 horas de encontro para você não perder nada:
+                    </p>
+                </div>
+
+                <!-- Timeline Cards em Ordem Cronológica -->
+                <div class="space-y-4">
+                    <!-- Etapa 1: Check-in e Recebimento do Crachá + App no dia -->
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 p-5 rounded-2xl bg-neutral-50 border border-black/10 items-start sm:items-center">
+                        <div class="px-3.5 py-2 rounded-xl bg-black text-white font-display font-bold text-xs sm:text-sm shrink-0">
+                            1º • 16:00 – 16:25
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-aqua-100 text-aqua-900">CHEGADA & SALA VIRTUAL</span>
+                                <h4 class="font-display font-bold text-black">Recepção, Entrega do Crachá & Acesso ao App da Sala</h4>
+                            </div>
+                            <p class="text-sm text-neutral-600 mt-1">Café de boas-vindas. <strong class="text-black">Na chegada você recebe seu crachá numérico e entra no aplicativo em tempo real da sala</strong> para saber quem está ao seu lado.</p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 2: Palco Aberto & Votação LOGO NO INÍCIO -->
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 p-5 rounded-2xl bg-aqua-50 border-2 border-aqua-500 items-start sm:items-center shadow-sm">
+                        <div class="px-3.5 py-2 rounded-xl bg-aqua-500 text-black font-display font-extrabold text-xs sm:text-sm shrink-0">
+                            2º • 16:25 – 17:15
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-black text-aqua-400">PALCO ABERTO & VOTAÇÃO</span>
+                                <h4 class="font-display font-bold text-black">Pitch: "Minha Fruta & O Maior Mito da Minha Área"</h4>
+                            </div>
+                            <p class="text-sm text-neutral-700 mt-1">Logo no começo para quebrar o gelo! Cada nutri tem 90 segundos para se apresentar, defender sua fruta e derrubar uma grande falácia da nutrição. Votação anônima ao vivo no app!</p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 3: Pilar 1 Prática -->
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 p-5 rounded-2xl bg-neutral-50 border border-black/10 items-start sm:items-center">
+                        <div class="px-3.5 py-2 rounded-xl bg-black text-aqua-400 font-display font-bold text-xs sm:text-sm shrink-0">
+                            3º • 17:15 – 18:00
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-white text-black border border-black/10">PILAR 1: PRÁTICA CLÍNICA</span>
+                                <h4 class="font-display font-bold text-black">Avaliação Corporal nos Ciclos da Vida + Roda Clínica</h4>
+                            </div>
+                            <p class="text-sm text-neutral-600 mt-1">25 min de diretrizes práticas (criança, adulto e idoso) + 20 min de debate aberto de casos reais entre os membros.</p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 4: Pilar 2 Ciência -->
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 p-5 rounded-2xl bg-neutral-50 border border-black/10 items-start sm:items-center">
+                        <div class="px-3.5 py-2 rounded-xl bg-black text-aqua-400 font-display font-bold text-xs sm:text-sm shrink-0">
+                            4º • 18:00 – 18:45
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-white text-black border border-black/10">PILAR 2: CIÊNCIA</span>
+                                <h4 class="font-display font-bold text-black">Como Ler Revisões Sistemáticas e Guidelines na Prática</h4>
+                            </div>
+                            <p class="text-sm text-neutral-600 mt-1">25 min de dissecação de artigos recentes + 20 min de troca rápida sobre evidências que mudaram nossas condutas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 5: Pilar 3 Contemporâneo + Sistema Vitalício -->
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 p-5 rounded-2xl bg-neutral-50 border border-black/10 items-start sm:items-center">
+                        <div class="px-3.5 py-2 rounded-xl bg-black text-aqua-400 font-display font-bold text-xs sm:text-sm shrink-0">
+                            5º • 18:45 – 19:35
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-white text-black border border-black/10">PILAR 3: CONTEMPORÂNEO & SISTEMA</span>
+                                <h4 class="font-display font-bold text-black">IA, Posicionamento no Instagram & Treinamento do Sistema Vitalício</h4>
+                            </div>
+                            <p class="text-sm text-neutral-600 mt-1">Como se posicionar no Instagram, ferramentas de IA, criação de landing pages e <strong class="text-black">treinamento rápido prático do seu sistema completo de nutrição vitalício (sem mensalidades)</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 6: Resultado Votação & Lifestyle -->
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 p-5 rounded-2xl bg-black text-white items-start sm:items-center">
+                        <div class="px-3.5 py-2 rounded-xl bg-aqua-500 text-black font-display font-extrabold text-xs sm:text-sm shrink-0">
+                            6º • 19:35 – 20:00
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-white/10 text-aqua-400">ENCERRAMENTO & LIFESTYLE</span>
+                                <h4 class="font-display font-bold">Destaque das Melhores Apresentações & Próximos Encontros</h4>
+                            </div>
+                            <p class="text-sm text-neutral-300 mt-1">Resultado da votação anônima dos melhores pitches, ativação dos <strong class="text-aqua-400">sistemas vitalícios para todos os participantes</strong> e definição do próximo encontro lifestyle (praia, corrida, bike ou churrasco).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESAFIO DA FRUTA & MITO + BENEFÍCIO PARA TODOS -->
+        <section id="desafio" class="py-16 sm:py-20 bg-black text-white relative overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-aqua-500/20 text-aqua-400 text-xs font-bold uppercase tracking-wider mb-4">
+                            <i data-lucide="trophy" class="w-4 h-4"></i>
+                            Dinâmica Oficial de Abertura
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-4xl mb-6 leading-tight">
+                            Desafio: <span class="text-aqua-400">Se você fosse uma fruta</span> + <span class="text-white underline decoration-aqua-500">A Grande Falácia</span>
+                        </h2>
+                        <p class="text-neutral-300 text-sm sm:text-base leading-relaxed mb-6">
+                            Nada de apresentações robóticas lendo currículo! Logo na abertura do encontro, você recebe seu crachá, acessa o app da sala em tempo real e se apresenta em 3 passos rápidos:
+                        </p>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex gap-4 items-start">
+                                <div class="w-8 h-8 rounded-lg bg-aqua-500 text-black flex items-center justify-center font-extrabold shrink-0">1</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Quem é você (Nome, @ e Área)</h4>
+                                    <p class="text-sm text-neutral-400">Exibido no seu crachá oficial e no aplicativo da sala para gerar conexões imediatas.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-8 h-8 rounded-lg bg-aqua-500 text-black flex items-center justify-center font-extrabold shrink-0">2</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Defenda a sua Fruta 🍍🍓🥑</h4>
+                                    <p class="text-sm text-neutral-400">Você registra no app no dia do evento e defende ao vivo por que essa fruta representa sua personalidade e trabalho.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-8 h-8 rounded-lg bg-aqua-500 text-black flex items-center justify-center font-extrabold shrink-0">3</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Derrube um Grande Mito da sua Área 💣</h4>
+                                    <p class="text-sm text-neutral-400">Traga aquela falácia clássica que você não aguenta mais ouvir e mostre como você rebate com ciência.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="#local-inscricao" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-aqua-500 hover:bg-aqua-400 text-black font-extrabold text-sm shadow-lg transition inline-flex items-center justify-center gap-2">
+                            <span>Garantir Minha Vaga + Sistema Vitalício</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Card do Benefício Garantido para Todos os Inscritos -->
+                    <div class="bg-neutral-900 border border-aqua-500/40 rounded-3xl p-6 sm:p-8 text-center relative">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-aqua-500 flex items-center justify-center text-black shadow-xl mb-6">
+                            <i data-lucide="gift" class="w-9 h-9 sm:w-10 sm:h-10"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-aqua-400">Presente Garantido na Inscrição</span>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-2 mb-4">
+                            Benefício Exclusivo para Todos os Nutris do Club
+                        </h3>
+                        <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                            Além de participar da votação anônima ao vivo e das rodas de networking, <strong class="text-white">100% dos nutricionistas inscritos no Club</strong> saem com sua ferramenta completa de trabalho garantida:
+                        </p>
+                        <div class="p-5 rounded-2xl bg-black border border-aqua-500">
+                            <p class="text-xs uppercase font-bold text-aqua-400 tracking-wider mb-1">Todos os Inscritos Ganham:</p>
+                            <p class="font-display font-extrabold text-lg sm:text-xl text-white">
+                                1 Sistema de Nutrição Completo <span class="text-aqua-400">Gratuito & Vitalício</span>
+                            </p>
+                            <p class="text-xs text-neutral-300 mt-1.5 font-medium">+ Treinamento rápido presencial no dia do evento para dominar o sistema!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIFESTYLE & LOCAL OFICIAL + INSCRIÇÃO E PAGAMENTO -->
+        <section id="lifestyle" class="py-16 sm:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Bloco Lifestyle -->
+                <div class="bg-neutral-50 rounded-3xl p-6 sm:p-12 border border-black/10 mb-16">
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-6">
+                            <span class="text-aqua-600 font-bold text-xs uppercase tracking-widest">Muito Além do Jaleco</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-black mt-1 mb-4">
+                                Lifestyle Nutri Work: Conexão em Movimento
+                            </h2>
+                            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed mb-6">
+                                Os melhores negócios e parcerias nascem quando baixamos a guarda. Por isso, o Nutri Work Club promove encontros informais pós-evento para vivermos saúde na prática:
+                            </p>
+                            <div class="grid grid-cols-2 gap-3 mb-6">
+                                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-black/10 text-black font-semibold text-xs sm:text-sm">
+                                    <span class="text-lg sm:text-xl">🏖️</span> Praia & Beach Tennis
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-black/10 text-black font-semibold text-xs sm:text-sm">
+                                    <span class="text-lg sm:text-xl">🏃‍♂️</span> Corrida em Grupo
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-black/10 text-black font-semibold text-xs sm:text-sm">
+                                    <span class="text-lg sm:text-xl">🚴‍♀️</span> Pedal Matinal
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-black/10 text-black font-semibold text-xs sm:text-sm">
+                                    <span class="text-lg sm:text-xl">🔥</span> Churrasco do Club
+                                </div>
+                            </div>
+
+                            <!-- CTA sem texto "grupo whatsapp" -->
+                            <a href="#local-inscricao" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-black hover:bg-neutral-800 text-white font-display font-bold text-sm transition shadow-lg">
+                                <span class="w-2.5 h-2.5 rounded-full bg-aqua-400"></span>
+                                <span>Fazer parte do Club</span>
+                                <i data-lucide="arrow-down" class="w-4 h-4 text-aqua-400"></i>
+                            </a>
+                        </div>
+                        <div class="lg:col-span-6">
+                            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                                <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/06b6d4/000000?text=Corrida+Nutri+Work'" alt="Corrida em grupo" class="rounded-2xl h-40 sm:h-48 w-full object-cover shadow-md">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/000000/22d3ee?text=Praia+Nutri+Work'" alt="Encontro na praia" class="rounded-2xl h-40 sm:h-48 w-full object-cover shadow-md mt-4 sm:mt-6">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LOCAL OFICIAL & DATA + ETAPA DE PAGAMENTO -->
+                <div id="local-inscricao" class="scroll-mt-24">
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="text-aqua-600 font-bold text-xs uppercase tracking-widest">Data & Local Confirmados</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-black mt-1 mb-2">
+                            Garanta sua Vaga no Encontro
+                        </h2>
+                        <p class="text-sm text-neutral-600">
+                            Nosso encontro presencial acontece no segundo andar da <strong class="text-black">Casa Múltiplas</strong>, no Centro de Florianópolis.
+                        </p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                        
+                        <!-- Coluna Esquerda: Detalhes do Local & Data -->
+                        <div class="lg:col-span-6 bg-neutral-50 rounded-3xl p-6 sm:p-8 border border-black/10 flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                                    <span class="px-3.5 py-1.5 rounded-full bg-black text-aqua-400 text-xs font-extrabold uppercase tracking-wider">
+                                        03 de Janeiro de 2027
+                                    </span>
+                                    <span class="text-xs font-bold text-neutral-600">Domingo • 16h às 20h</span>
+                                </div>
+
+                                <h3 class="font-display font-extrabold text-2xl text-black mb-2">
+                                    Casa Múltiplas — Centro de Florianópolis
+                                </h3>
+                                <p class="text-sm text-neutral-600 leading-relaxed mb-6">
+                                    Uma sala clara, ampla e acolhedora no segundo andar, com portas em arco, luz natural e recepção preparada para nossas rodas de conversa e networking.
+                                </p>
+
+                                <div class="flex flex-col sm:flex-row gap-3 mb-6">
+                                    <a href="https://maps.app.goo.gl/453WYqxWsJnGDaN66" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-white hover:bg-neutral-100 border border-black/15 text-black font-bold text-xs flex items-center justify-center gap-2 transition">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-aqua-600"></i>
+                                        <span>Ver Endereço no Google Maps</span>
+                                    </a>
+                                    <a href="https://www.casamultiplas.com.br/" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-white hover:bg-neutral-100 border border-black/15 text-black font-bold text-xs flex items-center justify-center gap-2 transition">
+                                        <i data-lucide="globe" class="w-4 h-4 text-aqua-600"></i>
+                                        <span>Conhecer Site do Local</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Nota discreta sobre quórum mínimo de 20 pessoas -->
+                            <div class="pt-4 border-t border-black/10">
+                                <p class="text-[11px] text-neutral-400 leading-relaxed">
+                                    * Nota: Para garantir a experiência completa de troca e networking, a turma exige o quórum mínimo de 20 participantes. Caso a meta de 20 pessoas não seja atingida até a data prevista, o encontro poderá ser reprogramado até a formação completa da turma.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Coluna Direita: Etapa de Pagamento R$ 147,90 + Instruções Mercado Pago / WhatsApp -->
+                        <div class="lg:col-span-6 bg-black text-white rounded-3xl p-6 sm:p-8 border border-aqua-500/40 shadow-xl flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-aqua-500/20 text-aqua-400 text-xs font-bold uppercase tracking-wider">
+                                        Inscrição Oficial
+                                    </span>
+                                    <span class="text-xs text-neutral-400">Acesso completo ao encontro</span>
+                                </div>
+
+                                <div class="mb-6">
+                                    <p class="text-xs uppercase font-bold text-neutral-400">Investimento único:</p>
+                                    <div class="flex items-baseline gap-2 mt-1">
+                                        <span class="font-display font-extrabold text-4xl sm:text-5xl text-white">R$ 147,90</span>
+                                    </div>
+                                    <p class="text-xs text-aqua-400 font-semibold mt-1.5">
+                                        Inclui acesso ao encontro + Sistema de Nutrição Vitalício + Treinamento rápido no dia!
+                                    </p>
+                                </div>
+
+                                <!-- Botão Pagar R$ 147,90 (Link Mercado Pago) -->
+                                <a href="https://mpago.la/2c4KrnD" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-2xl bg-aqua-500 hover:bg-aqua-400 text-black font-display font-extrabold text-base sm:text-lg shadow-lg shadow-aqua-500/20 flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5 mb-6">
+                                    <i data-lucide="credit-card" class="w-5 h-5"></i>
+                                    <span>Pagar R$ 147,90</span>
+                                </a>
+
+                                <!-- Instruções Obrigatórias Pós-Pagamento -->
+                                <div class="bg-neutral-900 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm">
+                                    <p class="font-bold text-aqua-400 flex items-center gap-2">
+                                        <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
+                                        <span>Como funciona a liberação do seu acesso:</span>
+                                    </p>
+                                    <ol class="list-decimal list-inside space-y-2 text-neutral-300 text-xs leading-relaxed">
+                                        <li>Clique em <strong class="text-white">"Pagar R$ 147,90"</strong> para concluir o pagamento via Mercado Pago.</li>
+                                        <li>
+                                            Após o pagamento, fale com nosso WhatsApp oficial e envie o comprovante:
+                                            <a href="https://wa.me/5548984724444?text=Ol%C3%A1!%20Realizei%20o%20pagamento%20de%20R%24%20147%2C90%20para%20o%20Nutri%20Work%20Club%20e%20segue%20meu%20comprovante." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-aqua-400 hover:underline font-bold ml-1">
+                                                WhatsApp (48) 98472-4444
+                                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <strong class="text-white">Importante:</strong> O acesso ao Clubwork e a adição no grupo oficial serão liberados <strong class="text-aqua-400">somente depois que o pagamento for confirmado como aprovado no Mercado Pago</strong>.
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-black text-neutral-400 py-12 border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <span class="font-display font-extrabold text-lg text-white">Nutri <span class="text-aqua-400">Work</span></span>
+                    <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500">Conexão Real</span>
+                </div>
+
+                <!-- WhatsApp para envio de comprovante + aviso de entrada no grupo oficial após confirmação -->
+                <div class="text-center max-w-md">
+                    <a href="https://wa.me/5548984724444?text=Ol%C3%A1!%20Realizei%20o%20pagamento%20de%20R%24%20147%2C90%20para%20o%20Nutri%20Work%20Club%20e%20segue%20meu%20comprovante." target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-aqua-500 hover:bg-aqua-400 text-black font-extrabold text-xs transition inline-flex items-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Enviar Comprovante • WhatsApp 48-984724444
+                    </a>
+                    <p class="text-[11px] text-neutral-400 mt-2">
+                        Após a confirmação de aprovação do pagamento no Mercado Pago, você será adicionado(a) no grupo oficial do Clubwork.
+                    </p>
+                </div>
+
+                <p class="text-xs text-center md:text-right">
+                    03 Jan 2027 • Casa Múltiplas • Florianópolis
+                </p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- JAVASCRIPT: ÍCONES & MENU MOBILE                                          -->
+    <!-- ========================================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
